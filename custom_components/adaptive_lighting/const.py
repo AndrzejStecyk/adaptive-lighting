@@ -76,8 +76,7 @@ DOCS[CONF_INCLUDE_CONFIG_IN_ATTRIBUTES] = (
 
 CONF_INITIAL_TRANSITION, DEFAULT_INITIAL_TRANSITION = "initial_transition", 1
 DOCS[CONF_INITIAL_TRANSITION] = (
-    "Duration of the first transition when lights turn "
-    "from `off` to `on` in seconds. ⏲️"
+    "Duration of the first transition when lights turn from `off` to `on` in seconds. ⏲️"
 )
 
 CONF_SLEEP_TRANSITION, DEFAULT_SLEEP_TRANSITION = "sleep_transition", 1
@@ -182,8 +181,7 @@ DOCS[CONF_MIN_SUNRISE_TIME] = (
 
 CONF_MAX_SUNRISE_TIME = "max_sunrise_time"
 DOCS[CONF_MAX_SUNRISE_TIME] = (
-    "Set the latest virtual sunrise time (HH:MM:SS), allowing"
-    " for earlier sunrises. 🌅"
+    "Set the latest virtual sunrise time (HH:MM:SS), allowing for earlier sunrises. 🌅"
 )
 
 CONF_SUNSET_OFFSET, DEFAULT_SUNSET_OFFSET = "sunset_offset", 0
@@ -288,6 +286,18 @@ DOCS[CONF_INTENSITY_FLOOR] = (
     "`min_brightness`/`min_color_temp`. `transition_until_sleep` forces the "
     "sleep endpoint. Lower intensity dims only when the endpoint is below "
     "the current adaptive value. 🎚️"
+)
+
+CONF_ADAPT_UNTIL_SLEEP_CT_CURVE, DEFAULT_ADAPT_UNTIL_SLEEP_CT_CURVE = (
+    "transition_until_sleep_ct_curve",
+    1.0,
+)
+DOCS[CONF_ADAPT_UNTIL_SLEEP_CT_CURVE] = (
+    "Only used with `transition_until_sleep` and `sleep_rgb_or_color_temp: "
+    "rgb_color`. Shapes how fast color-temperature-only lights warm up towards "
+    "`sleep_color_temp` compared to the CCT of the RGB blend: `1` follows the "
+    "CCT, `>1` warms up earlier (use if your color-temp lights look colder than "
+    "your RGB lights in the evening), `<1` later. 🌡️"
 )
 
 CONF_ADAPT_DELAY, DEFAULT_ADAPT_DELAY = "adapt_delay", 0
@@ -461,6 +471,11 @@ VALIDATION_TUPLES: list[tuple[str, Any, Any]] = [
                 mode=selector.SelectSelectorMode.DROPDOWN,
             ),
         ),
+    ),
+    (
+        CONF_ADAPT_UNTIL_SLEEP_CT_CURVE,
+        DEFAULT_ADAPT_UNTIL_SLEEP_CT_CURVE,
+        vol.All(vol.Coerce(float), vol.Range(min=0.1, max=10)),
     ),
     (CONF_SUNRISE_TIME, NONE_STR, str),
     (CONF_MIN_SUNRISE_TIME, NONE_STR, str),
